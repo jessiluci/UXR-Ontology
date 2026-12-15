@@ -1,0 +1,1142 @@
+@prefix : <http://www.semanticweb.org/jessicatoth/ontologies/2026/9/untitled-ontology-18#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/jessicatoth/ontologies/2026/9/untitled-ontology-18> .
+
+<http://www.semanticweb.org/jessicatoth/ontologies/2026/9/untitled-ontology-18> rdf:type owl:Ontology ;
+                                                                                 <http://purl.org/dc/terms/creator> "Jessica Toth" ;
+                                                                                 <http://purl.org/dc/terms/description> "An ontology of UX research findings, the evidence behind them, and the decisions they inform. Its purpose is to help designers and stakeholders find what the team already knows about an area, see how well supported each finding is and whether observations confirm or disconfirm it, and trace each finding back to its evidence and forward to the decisions it informed. Maintained by UXR Operations."@en ;
+                                                                                 <http://purl.org/dc/terms/title> "UX Research Findings Ontology"@en ;
+                                                                                 rdfs:comment "Example individuals come from the AB2D project (CMS, https://ab2d.cms.gov/). Items marked 'Illustrative placeholder' are not project data."@en ,
+                                                                                              "Reuses terms from PROV-O, DCAT, Dublin Core, schema.org, SKOS, and RDFS by borrowing and mapping; nothing is imported. Borrowed properties are not given domains or ranges here; rules about them are written as restrictions on this ontology's own classes."@en .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/creator
+<http://purl.org/dc/terms/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+<http://purl.org/dc/terms/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+<http://purl.org/dc/terms/source> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+<http://purl.org/dc/terms/title> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#altLabel
+<http://www.w3.org/2004/02/skos/core#altLabel> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#definition
+<http://www.w3.org/2004/02/skos/core#definition> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/uxr-findings#collectsData
+<http://example.org/uxr-findings#collectsData> rdf:type owl:ObjectProperty ;
+                                               owl:inverseOf <http://example.org/uxr-findings#isCollectedBy> ;
+                                               rdfs:domain <http://example.org/uxr-findings#Study> ;
+                                               rdfs:range <http://example.org/uxr-findings#DataKind> ;
+                                               <http://purl.org/dc/terms/source> "Ontology author" ;
+                                               rdfs:label "collects data"@en ;
+                                               <http://www.w3.org/2004/02/skos/core#definition> "A study collects a kind of data: qualitative or quantitative."@en .
+
+
+###  http://example.org/uxr-findings#confirms
+<http://example.org/uxr-findings#confirms> rdf:type owl:ObjectProperty ;
+                                           owl:inverseOf <http://example.org/uxr-findings#isConfirmedBy> ;
+                                           rdfs:domain <http://example.org/uxr-findings#Observation> ;
+                                           rdfs:range <http://example.org/uxr-findings#Finding> ;
+                                           <http://purl.org/dc/terms/source> "Ontology author; based on UX Studio ('a finding may be confirmed – or infirmed – more than once')" ;
+                                           rdfs:comment "Modeled after the Micropublications model, in which representations support or challenge claims."@en ,
+                                                        "Similar to CiTO's cito:supports, but not linked to it: every CiTO property is a kind of cito:cites, which would wrongly imply that an observation cites a finding."@en ;
+                                           rdfs:label "confirms"@en ;
+                                           <http://www.w3.org/2004/02/skos/core#definition> "An observation supports a finding."@en .
+
+
+###  http://example.org/uxr-findings#disconfirms
+<http://example.org/uxr-findings#disconfirms> rdf:type owl:ObjectProperty ;
+                                              owl:inverseOf <http://example.org/uxr-findings#isDisconfirmedBy> ;
+                                              rdfs:domain <http://example.org/uxr-findings#Observation> ;
+                                              rdfs:range <http://example.org/uxr-findings#Finding> ;
+                                              <http://purl.org/dc/terms/source> "Ontology author; based on UX Studio ('a finding may be confirmed – or infirmed – more than once')" ;
+                                              rdfs:comment "Modeled after the Micropublications model, in which representations support or challenge claims."@en ,
+                                                           "Similar to CiTO's cito:disputes, but not linked to it, for the same reason as confirms."@en ;
+                                              rdfs:label "disconfirms"@en ;
+                                              <http://www.w3.org/2004/02/skos/core#definition> "An observation argues against a finding."@en .
+
+
+###  http://example.org/uxr-findings#documents
+<http://example.org/uxr-findings#documents> rdf:type owl:ObjectProperty ;
+                                            owl:inverseOf <http://example.org/uxr-findings#isDocumentedBy> ;
+                                            rdfs:domain <http://example.org/uxr-findings#Evidence> ;
+                                            rdfs:range <http://example.org/uxr-findings#Observation> ;
+                                            <http://purl.org/dc/terms/source> "Ontology author" ;
+                                            rdfs:label "documents"@en ;
+                                            <http://www.w3.org/2004/02/skos/core#definition> "A piece of evidence documents an observation."@en .
+
+
+###  http://example.org/uxr-findings#hasParticipant
+<http://example.org/uxr-findings#hasParticipant> rdf:type owl:ObjectProperty ;
+                                                 owl:inverseOf <http://example.org/uxr-findings#takesPartIn> ;
+                                                 rdfs:domain <http://example.org/uxr-findings#Session> ;
+                                                 rdfs:range <http://example.org/uxr-findings#Participant> ;
+                                                 rdfs:label "has participant"@en .
+
+
+###  http://example.org/uxr-findings#hasSuitedMethod
+<http://example.org/uxr-findings#hasSuitedMethod> rdf:type owl:ObjectProperty ;
+                                                  owl:inverseOf <http://example.org/uxr-findings#isSuitedTo> ;
+                                                  rdfs:domain <http://example.org/uxr-findings#Phase> ;
+                                                  rdfs:range <http://example.org/uxr-findings#Method> ;
+                                                  rdfs:label "has suited method"@en .
+
+
+###  http://example.org/uxr-findings#isCollectedBy
+<http://example.org/uxr-findings#isCollectedBy> rdf:type owl:ObjectProperty ;
+                                                rdfs:domain <http://example.org/uxr-findings#DataKind> ;
+                                                rdfs:range <http://example.org/uxr-findings#Study> ;
+                                                rdfs:label "is collected by"@en .
+
+
+###  http://example.org/uxr-findings#isConfirmedBy
+<http://example.org/uxr-findings#isConfirmedBy> rdf:type owl:ObjectProperty ;
+                                                rdfs:domain <http://example.org/uxr-findings#Finding> ;
+                                                rdfs:range <http://example.org/uxr-findings#Observation> ;
+                                                rdfs:label "is confirmed by"@en .
+
+
+###  http://example.org/uxr-findings#isDisconfirmedBy
+<http://example.org/uxr-findings#isDisconfirmedBy> rdf:type owl:ObjectProperty ;
+                                                   rdfs:domain <http://example.org/uxr-findings#Finding> ;
+                                                   rdfs:range <http://example.org/uxr-findings#Observation> ;
+                                                   rdfs:label "is disconfirmed by"@en .
+
+
+###  http://example.org/uxr-findings#isDocumentedBy
+<http://example.org/uxr-findings#isDocumentedBy> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://example.org/uxr-findings#Observation> ;
+                                                 rdfs:range <http://example.org/uxr-findings#Evidence> ;
+                                                 rdfs:label "is documented by"@en .
+
+
+###  http://example.org/uxr-findings#isMethodOf
+<http://example.org/uxr-findings#isMethodOf> rdf:type owl:ObjectProperty ;
+                                             owl:inverseOf <http://example.org/uxr-findings#usesMethod> ;
+                                             rdfs:domain <http://example.org/uxr-findings#Method> ;
+                                             rdfs:range <http://example.org/uxr-findings#Study> ;
+                                             rdfs:label "is method of"@en .
+
+
+###  http://example.org/uxr-findings#isSuitedTo
+<http://example.org/uxr-findings#isSuitedTo> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <http://example.org/uxr-findings#Method> ;
+                                             rdfs:range <http://example.org/uxr-findings#Phase> ;
+                                             <http://purl.org/dc/terms/source> "Ontology author" ;
+                                             rdfs:label "is suited to"@en ;
+                                             <http://www.w3.org/2004/02/skos/core#definition> "A method is suited to a phase of research; the phase influences which methods are used."@en .
+
+
+###  http://example.org/uxr-findings#takesPartIn
+<http://example.org/uxr-findings#takesPartIn> rdf:type owl:ObjectProperty ;
+                                              rdfs:domain <http://example.org/uxr-findings#Participant> ;
+                                              rdfs:range <http://example.org/uxr-findings#Session> ;
+                                              <http://purl.org/dc/terms/source> "Ontology author" ;
+                                              rdfs:label "takes part in"@en ;
+                                              <http://www.w3.org/2004/02/skos/core#definition> "A participant takes part in a session."@en .
+
+
+###  http://example.org/uxr-findings#usesMethod
+<http://example.org/uxr-findings#usesMethod> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <http://example.org/uxr-findings#Study> ;
+                                             rdfs:range <http://example.org/uxr-findings#Method> ;
+                                             <http://purl.org/dc/terms/source> "Ontology author" ;
+                                             rdfs:label "uses method"@en ;
+                                             <http://www.w3.org/2004/02/skos/core#definition> "A study uses a research method."@en .
+
+
+###  http://purl.org/dc/terms/hasPart
+<http://purl.org/dc/terms/hasPart> rdf:type owl:ObjectProperty ;
+                                   owl:inverseOf <http://purl.org/dc/terms/isPartOf> ;
+                                   rdfs:comment "DCMI states that Has Part is an inverse property of Is Part Of."@en ;
+                                   rdfs:label "has part"@en .
+
+
+###  http://purl.org/dc/terms/isPartOf
+<http://purl.org/dc/terms/isPartOf> rdf:type owl:ObjectProperty ;
+                                    rdfs:label "is part of"@en .
+
+
+###  http://purl.org/dc/terms/spatial
+<http://purl.org/dc/terms/spatial> rdf:type owl:ObjectProperty ;
+                                   rdfs:label "spatial coverage"@en .
+
+
+###  http://www.w3.org/ns/dcat#theme
+<http://www.w3.org/ns/dcat#theme> rdf:type owl:ObjectProperty ;
+                                  rdfs:label "theme"@en .
+
+
+###  http://www.w3.org/ns/prov#generated
+<http://www.w3.org/ns/prov#generated> rdf:type owl:ObjectProperty ;
+                                      owl:inverseOf <http://www.w3.org/ns/prov#wasGeneratedBy> ;
+                                      rdfs:label "generated"@en .
+
+
+###  http://www.w3.org/ns/prov#influenced
+<http://www.w3.org/ns/prov#influenced> rdf:type owl:ObjectProperty ;
+                                       owl:inverseOf <http://www.w3.org/ns/prov#wasInfluencedBy> ;
+                                       rdfs:label "influenced"@en .
+
+
+###  http://www.w3.org/ns/prov#wasDerivedFrom
+<http://www.w3.org/ns/prov#wasDerivedFrom> rdf:type owl:ObjectProperty ;
+                                           rdfs:label "was derived from"@en .
+
+
+###  http://www.w3.org/ns/prov#wasGeneratedBy
+<http://www.w3.org/ns/prov#wasGeneratedBy> rdf:type owl:ObjectProperty ;
+                                           rdfs:label "was generated by"@en .
+
+
+###  http://www.w3.org/ns/prov#wasInfluencedBy
+<http://www.w3.org/ns/prov#wasInfluencedBy> rdf:type owl:ObjectProperty ;
+                                            rdfs:label "was influenced by"@en .
+
+
+###  https://schema.org/about
+<https://schema.org/about> rdf:type owl:ObjectProperty ;
+                           owl:inverseOf <https://schema.org/subjectOf> ;
+                           rdfs:label "about"@en .
+
+
+###  https://schema.org/subjectOf
+<https://schema.org/subjectOf> rdf:type owl:ObjectProperty ;
+                               rdfs:label "subject of"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/uxr-findings#hasSeverity
+<http://example.org/uxr-findings#hasSeverity> rdf:type owl:DatatypeProperty ,
+                                                       owl:FunctionalProperty ;
+                                              rdfs:domain <http://example.org/uxr-findings#Finding> ;
+                                              rdfs:range [ rdf:type rdfs:Datatype ;
+                                                           owl:oneOf [ rdf:type rdf:List ;
+                                                                       rdf:first "high" ;
+                                                                       rdf:rest [ rdf:type rdf:List ;
+                                                                                  rdf:first "low" ;
+                                                                                  rdf:rest [ rdf:type rdf:List ;
+                                                                                             rdf:first "medium" ;
+                                                                                             rdf:rest rdf:nil
+                                                                                           ]
+                                                                                ]
+                                                                     ]
+                                                         ] ;
+                                              <http://purl.org/dc/terms/source> "Ontology author; values based on UX Studio's example severity tag ('medium')" ;
+                                              rdfs:label "has severity"@en ;
+                                              <http://www.w3.org/2004/02/skos/core#definition> "How severe a finding is: low, medium, or high. Optional; not every finding has a severity."@en .
+
+
+###  http://www.w3.org/ns/prov#endedAtTime
+<http://www.w3.org/ns/prov#endedAtTime> rdf:type owl:DatatypeProperty ;
+                                        rdfs:label "ended at time"@en .
+
+
+###  http://www.w3.org/ns/prov#startedAtTime
+<http://www.w3.org/ns/prov#startedAtTime> rdf:type owl:DatatypeProperty ;
+                                          rdfs:label "started at time"@en .
+
+
+###  http://www.w3.org/ns/prov#value
+<http://www.w3.org/ns/prov#value> rdf:type owl:DatatypeProperty ;
+                                  rdfs:comment "Used here for the text of an observation or finding."@en ;
+                                  rdfs:label "value"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/uxr-findings#Area
+<http://example.org/uxr-findings#Area> rdf:type owl:Class ;
+                                       owl:disjointWith <http://example.org/uxr-findings#DataKind> ,
+                                                        <http://example.org/uxr-findings#Decision> ,
+                                                        <http://example.org/uxr-findings#Evidence> ,
+                                                        <http://example.org/uxr-findings#Finding> ,
+                                                        <http://example.org/uxr-findings#Market> ,
+                                                        <http://example.org/uxr-findings#Method> ,
+                                                        <http://example.org/uxr-findings#MixedStudy> ,
+                                                        <http://example.org/uxr-findings#Observation> ,
+                                                        <http://example.org/uxr-findings#Participant> ,
+                                                        <http://example.org/uxr-findings#Phase> ,
+                                                        <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                        <http://example.org/uxr-findings#Session> ,
+                                                        <http://example.org/uxr-findings#Study> ,
+                                                        <http://example.org/uxr-findings#Theme> ;
+                                       <http://purl.org/dc/terms/source> "Ontology author" ;
+                                       rdfs:comment "Term chosen by the ontology author; no source vocabulary offers a single term covering products, services, and business areas."@en ;
+                                       rdfs:label "Area"@en ;
+                                       <http://www.w3.org/2004/02/skos/core#definition> "A part of the organization's offering that a finding can be about, such as a product, a service, or a business area."@en .
+
+
+###  http://example.org/uxr-findings#DataKind
+<http://example.org/uxr-findings#DataKind> rdf:type owl:Class ;
+                                           owl:disjointWith <http://example.org/uxr-findings#Decision> ,
+                                                            <http://example.org/uxr-findings#Evidence> ,
+                                                            <http://example.org/uxr-findings#Finding> ,
+                                                            <http://example.org/uxr-findings#Market> ,
+                                                            <http://example.org/uxr-findings#Method> ,
+                                                            <http://example.org/uxr-findings#MixedStudy> ,
+                                                            <http://example.org/uxr-findings#Observation> ,
+                                                            <http://example.org/uxr-findings#Participant> ,
+                                                            <http://example.org/uxr-findings#Phase> ,
+                                                            <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                            <http://example.org/uxr-findings#Session> ,
+                                                            <http://example.org/uxr-findings#Study> ,
+                                                            <http://example.org/uxr-findings#Theme> ;
+                                           <http://purl.org/dc/terms/source> "Ontology author" ;
+                                           rdfs:comment "Has two fixed individuals, Qualitative data and Quantitative data. A study's type (qualitative or mixed) is worked out from the kinds of data it collected."@en ;
+                                           rdfs:label "Kind of data"@en ;
+                                           <http://www.w3.org/2004/02/skos/core#definition> "The kind of data a study collects: qualitative or quantitative."@en .
+
+
+###  http://example.org/uxr-findings#Decision
+<http://example.org/uxr-findings#Decision> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ,
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty <http://www.w3.org/ns/prov#wasInfluencedBy> ;
+                                                             owl:someValuesFrom <http://example.org/uxr-findings#Finding>
+                                                           ] ;
+                                           owl:disjointWith <http://example.org/uxr-findings#Evidence> ,
+                                                            <http://example.org/uxr-findings#Finding> ,
+                                                            <http://example.org/uxr-findings#Market> ,
+                                                            <http://example.org/uxr-findings#Method> ,
+                                                            <http://example.org/uxr-findings#MixedStudy> ,
+                                                            <http://example.org/uxr-findings#Observation> ,
+                                                            <http://example.org/uxr-findings#Participant> ,
+                                                            <http://example.org/uxr-findings#Phase> ,
+                                                            <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                            <http://example.org/uxr-findings#Session> ,
+                                                            <http://example.org/uxr-findings#Study> ,
+                                                            <http://example.org/uxr-findings#Theme> ;
+                                           <http://purl.org/dc/terms/source> "Ontology author; concept from NN/g, The State of ResearchOps (tracking what happened with findings)" ;
+                                           rdfs:label "Decision"@en ;
+                                           <http://www.w3.org/2004/02/skos/core#definition> "A choice the team made that was influenced by one or more findings."@en .
+
+
+###  http://example.org/uxr-findings#Evidence
+<http://example.org/uxr-findings#Evidence> rdf:type owl:Class ;
+                                           rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ,
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty <http://example.org/uxr-findings#documents> ;
+                                                             owl:someValuesFrom <http://example.org/uxr-findings#Observation>
+                                                           ] ;
+                                           owl:disjointWith <http://example.org/uxr-findings#Finding> ,
+                                                            <http://example.org/uxr-findings#Market> ,
+                                                            <http://example.org/uxr-findings#Method> ,
+                                                            <http://example.org/uxr-findings#MixedStudy> ,
+                                                            <http://example.org/uxr-findings#Observation> ,
+                                                            <http://example.org/uxr-findings#Participant> ,
+                                                            <http://example.org/uxr-findings#Phase> ,
+                                                            <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                            <http://example.org/uxr-findings#Session> ,
+                                                            <http://example.org/uxr-findings#Study> ,
+                                                            <http://example.org/uxr-findings#Theme> ;
+                                           <http://purl.org/dc/terms/source> "Koji, Atomic Research guide" ;
+                                           rdfs:comment "The tangible record that documents an observation; kept separate from the observation itself."@en ;
+                                           rdfs:label "Evidence"@en ;
+                                           <http://www.w3.org/2004/02/skos/core#definition> "The raw source backing the observation (a video clip, transcript excerpt, survey response, analytics event)."@en .
+
+
+###  http://example.org/uxr-findings#Finding
+<http://example.org/uxr-findings#Finding> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <http://www.w3.org/ns/prov#wasDerivedFrom> ;
+                                                            owl:someValuesFrom <http://example.org/uxr-findings#Observation>
+                                                          ] ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <https://schema.org/about> ;
+                                                            owl:someValuesFrom <http://example.org/uxr-findings#Area>
+                                                          ] ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <http://www.w3.org/ns/prov#value> ;
+                                                            owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                          ] ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <http://example.org/uxr-findings#hasSeverity> ;
+                                                            owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                          ] ;
+                                          owl:disjointWith <http://example.org/uxr-findings#Market> ,
+                                                           <http://example.org/uxr-findings#Method> ,
+                                                           <http://example.org/uxr-findings#MixedStudy> ,
+                                                           <http://example.org/uxr-findings#Observation> ,
+                                                           <http://example.org/uxr-findings#Participant> ,
+                                                           <http://example.org/uxr-findings#Phase> ,
+                                                           <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                           <http://example.org/uxr-findings#Session> ,
+                                                           <http://example.org/uxr-findings#Study> ,
+                                                           <http://example.org/uxr-findings#Theme> ;
+                                          <http://purl.org/dc/terms/source> "Ontology author; term from UX Studio, Atomic research principles ('nuggets are combined to form findings')" ;
+                                          rdfs:label "Finding"@en ;
+                                          <http://www.w3.org/2004/02/skos/core#altLabel> "insight"@en ;
+                                          <http://www.w3.org/2004/02/skos/core#definition> "A conclusion drawn from one or more observations."@en .
+
+
+###  http://example.org/uxr-findings#Market
+<http://example.org/uxr-findings#Market> rdf:type owl:Class ;
+                                         rdfs:subClassOf <http://purl.org/dc/terms/Location> ;
+                                         owl:disjointWith <http://example.org/uxr-findings#Method> ,
+                                                          <http://example.org/uxr-findings#MixedStudy> ,
+                                                          <http://example.org/uxr-findings#Observation> ,
+                                                          <http://example.org/uxr-findings#Participant> ,
+                                                          <http://example.org/uxr-findings#Phase> ,
+                                                          <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                          <http://example.org/uxr-findings#Session> ,
+                                                          <http://example.org/uxr-findings#Study> ,
+                                                          <http://example.org/uxr-findings#Theme> ;
+                                         <http://purl.org/dc/terms/source> "Ontology author" ;
+                                         rdfs:comment "A subclass of dcterms:Location because a market is a place; tools that understand Dublin Core can treat it as one."@en ;
+                                         rdfs:label "Market"@en ;
+                                         <http://www.w3.org/2004/02/skos/core#definition> "A geographic market that a finding applies to."@en .
+
+
+###  http://example.org/uxr-findings#Method
+<http://example.org/uxr-findings#Method> rdf:type owl:Class ;
+                                         rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                                           owl:onProperty <http://example.org/uxr-findings#isSuitedTo> ;
+                                                           owl:someValuesFrom <http://example.org/uxr-findings#Phase>
+                                                         ] ;
+                                         owl:disjointWith <http://example.org/uxr-findings#MixedStudy> ,
+                                                          <http://example.org/uxr-findings#Observation> ,
+                                                          <http://example.org/uxr-findings#Participant> ,
+                                                          <http://example.org/uxr-findings#Phase> ,
+                                                          <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                          <http://example.org/uxr-findings#Session> ,
+                                                          <http://example.org/uxr-findings#Study> ,
+                                                          <http://example.org/uxr-findings#Theme> ;
+                                         <http://purl.org/dc/terms/source> "Ontology author" ;
+                                         rdfs:label "Method"@en ;
+                                         <http://www.w3.org/2004/02/skos/core#definition> "A research technique used in a study, such as interviews, usability testing, or service blueprinting."@en .
+
+
+###  http://example.org/uxr-findings#MixedStudy
+<http://example.org/uxr-findings#MixedStudy> rdf:type owl:Class ;
+                                             owl:equivalentClass [ owl:intersectionOf ( <http://example.org/uxr-findings#Study>
+                                                                                        [ rdf:type owl:Restriction ;
+                                                                                          owl:onProperty <http://example.org/uxr-findings#collectsData> ;
+                                                                                          owl:hasValue <http://example.org/uxr-findings#QuantitativeData>
+                                                                                        ]
+                                                                                      ) ;
+                                                                   rdf:type owl:Class
+                                                                 ] ;
+                                             rdfs:subClassOf <http://example.org/uxr-findings#Study> ;
+                                             owl:disjointWith <http://example.org/uxr-findings#Observation> ,
+                                                              <http://example.org/uxr-findings#Participant> ,
+                                                              <http://example.org/uxr-findings#Phase> ,
+                                                              <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                              <http://example.org/uxr-findings#Session> ,
+                                                              <http://example.org/uxr-findings#Theme> ;
+                                             <http://purl.org/dc/terms/source> "Ontology author" ;
+                                             rdfs:comment "Defined class: because every study collects qualitative data, the reasoner classifies any study that also collects quantitative data as mixed. The type comes from the data a study actually collected, not from what its methods could collect."@en ;
+                                             rdfs:label "Mixed study"@en ;
+                                             <http://www.w3.org/2004/02/skos/core#definition> "A study that collects both qualitative and quantitative data."@en .
+
+
+###  http://example.org/uxr-findings#Observation
+<http://example.org/uxr-findings#Observation> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ,
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty <http://www.w3.org/ns/prov#wasGeneratedBy> ;
+                                                                owl:someValuesFrom <http://example.org/uxr-findings#Session>
+                                                              ] ,
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty <http://www.w3.org/ns/prov#value> ;
+                                                                owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                              ] ;
+                                              owl:disjointWith <http://example.org/uxr-findings#Participant> ,
+                                                               <http://example.org/uxr-findings#Phase> ,
+                                                               <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                               <http://example.org/uxr-findings#Session> ,
+                                                               <http://example.org/uxr-findings#Study> ,
+                                                               <http://example.org/uxr-findings#Theme> ;
+                                              <http://purl.org/dc/terms/source> "Koji, Atomic Research guide" ;
+                                              rdfs:label "Observation"@en ;
+                                              <http://www.w3.org/2004/02/skos/core#altLabel> "fact"@en ,
+                                                                                             "nugget"@en ;
+                                              <http://www.w3.org/2004/02/skos/core#definition> "What you saw or heard (a fact about a user or session)."@en .
+
+
+###  http://example.org/uxr-findings#Participant
+<http://example.org/uxr-findings#Participant> rdf:type owl:Class ;
+                                              owl:disjointWith <http://example.org/uxr-findings#Phase> ,
+                                                               <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                               <http://example.org/uxr-findings#Session> ,
+                                                               <http://example.org/uxr-findings#Study> ,
+                                                               <http://example.org/uxr-findings#Theme> ;
+                                              <http://purl.org/dc/terms/source> "Ontology author; term from Koji ('participant IDs') and UX Studio ('Tester 1')" ;
+                                              rdfs:comment "Related to prov:Person, but not linked to it: in PROV-O an agent bears responsibility for an activity, which overstates a participant's role."@en ;
+                                              rdfs:label "Participant"@en ;
+                                              <http://www.w3.org/2004/02/skos/core#definition> "A person who takes part in a research session, identified by an anonymized ID."@en .
+
+
+###  http://example.org/uxr-findings#Phase
+<http://example.org/uxr-findings#Phase> rdf:type owl:Class ;
+                                        owl:disjointWith <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                         <http://example.org/uxr-findings#Session> ,
+                                                         <http://example.org/uxr-findings#Study> ,
+                                                         <http://example.org/uxr-findings#Theme> ;
+                                        <http://purl.org/dc/terms/source> "User Interviews, UX Research Field Guide: User Research Types" ;
+                                        rdfs:label "Phase of research"@en ;
+                                        <http://www.w3.org/2004/02/skos/core#definition> "The phase of research a method is suited to: generative, evaluative, or continuous."@en .
+
+
+###  http://example.org/uxr-findings#QualitativeStudy
+<http://example.org/uxr-findings#QualitativeStudy> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <http://example.org/uxr-findings#Study> ;
+                                                   owl:disjointWith <http://example.org/uxr-findings#Session> ,
+                                                                    <http://example.org/uxr-findings#Theme> ;
+                                                   <http://purl.org/dc/terms/source> "Ontology author" ;
+                                                   rdfs:comment "Labelled by hand, not inferred. The reasoner treats anything not recorded as unknown, not as absent. So it cannot conclude that a study collected no quantitative data, and therefore cannot conclude that a study is qualitative only."@en ;
+                                                   rdfs:label "Qualitative study"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "A study that collects only qualitative data."@en .
+
+
+###  http://example.org/uxr-findings#Session
+<http://example.org/uxr-findings#Session> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <http://example.org/uxr-findings#hasParticipant> ;
+                                                            owl:someValuesFrom <http://example.org/uxr-findings#Participant>
+                                                          ] ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <http://purl.org/dc/terms/isPartOf> ;
+                                                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                                            owl:onClass <http://example.org/uxr-findings#Study>
+                                                          ] ,
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty <http://www.w3.org/ns/prov#startedAtTime> ;
+                                                            owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                          ] ;
+                                          owl:disjointWith <http://example.org/uxr-findings#Study> ,
+                                                           <http://example.org/uxr-findings#Theme> ;
+                                          <http://purl.org/dc/terms/source> "Ontology author; term from Koji, Atomic Research guide (sessions P03, P05…) and NN/g, The State of ResearchOps (scheduling sessions)" ;
+                                          rdfs:label "Session"@en ;
+                                          <http://www.w3.org/2004/02/skos/core#definition> "A single sitting within a study in which one or more participants take part, such as an interview, a usability test, or a workshop."@en .
+
+
+###  http://example.org/uxr-findings#Study
+<http://example.org/uxr-findings#Study> rdf:type owl:Class ;
+                                        rdfs:subClassOf <http://www.w3.org/ns/prov#Activity> ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <http://example.org/uxr-findings#usesMethod> ;
+                                                          owl:someValuesFrom <http://example.org/uxr-findings#Method>
+                                                        ] ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <http://purl.org/dc/terms/hasPart> ;
+                                                          owl:someValuesFrom <http://example.org/uxr-findings#Session>
+                                                        ] ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <http://example.org/uxr-findings#collectsData> ;
+                                                          owl:hasValue <http://example.org/uxr-findings#QualitativeData>
+                                                        ] ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <http://www.w3.org/ns/prov#startedAtTime> ;
+                                                          owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                        ] ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty <http://www.w3.org/ns/prov#endedAtTime> ;
+                                                          owl:maxCardinality "1"^^xsd:nonNegativeInteger
+                                                        ] ;
+                                        owl:disjointWith <http://example.org/uxr-findings#Theme> ;
+                                        <http://purl.org/dc/terms/source> "Ontology author; term from Koji, Atomic Research guide ('source study')" ;
+                                        rdfs:comment "Dates are recorded on both the study (start and, unless ongoing, end) and each of its sessions."@en ,
+                                                     "The repository holds qualitative and mixed studies, not quantitative-only ones, so every study collects qualitative data."@en ;
+                                        rdfs:label "Study"@en ;
+                                        <http://www.w3.org/2004/02/skos/core#altLabel> "experiment"@en ;
+                                        <http://www.w3.org/2004/02/skos/core#definition> "A research effort made up of one or more sessions and using one or more methods."@en .
+
+
+###  http://example.org/uxr-findings#Theme
+<http://example.org/uxr-findings#Theme> rdf:type owl:Class ;
+                                        <http://purl.org/dc/terms/source> "Ontology author; concept from Koji, Atomic Research guide (a 'trust' theme spanning several studies)" ;
+                                        rdfs:label "Theme"@en ;
+                                        <http://www.w3.org/2004/02/skos/core#definition> "A pattern that cuts across findings, studies, and markets, such as lack of trust in AI."@en .
+
+
+###  http://purl.org/dc/terms/Location
+<http://purl.org/dc/terms/Location> rdf:type owl:Class ;
+                                    <http://purl.org/dc/terms/source> "DCMI Metadata Terms" ;
+                                    rdfs:label "Location (Dublin Core)"@en ;
+                                    <http://www.w3.org/2004/02/skos/core#definition> "A spatial region or named place."@en .
+
+
+###  http://www.w3.org/ns/prov#Activity
+<http://www.w3.org/ns/prov#Activity> rdf:type owl:Class ;
+                                     <http://purl.org/dc/terms/source> "W3C, PROV-O (2013)" ;
+                                     rdfs:label "Activity (PROV-O)"@en ;
+                                     <http://www.w3.org/2004/02/skos/core#definition> "Something that occurs over a period of time and acts upon or with entities."@en .
+
+
+###  http://www.w3.org/ns/prov#Entity
+<http://www.w3.org/ns/prov#Entity> rdf:type owl:Class ;
+                                   <http://purl.org/dc/terms/source> "W3C, PROV-O (2013)" ;
+                                   rdfs:label "Entity (PROV-O)"@en ;
+                                   <http://www.w3.org/2004/02/skos/core#definition> "A physical, digital, conceptual, or other kind of thing with some fixed aspects."@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://example.org/uxr-findings#Ab2dApi
+<http://example.org/uxr-findings#Ab2dApi> rdf:type owl:NamedIndividual ,
+                                                   <http://example.org/uxr-findings#Area> ;
+                                          <https://schema.org/subjectOf> <http://example.org/uxr-findings#SponsorsDidNotUnderstandApiValue> ;
+                                          rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                          rdfs:label "AB2D API"@en .
+
+
+###  http://example.org/uxr-findings#Ab2dServiceBlueprint
+<http://example.org/uxr-findings#Ab2dServiceBlueprint> rdf:type owl:NamedIndividual ,
+                                                                <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                                <http://example.org/uxr-findings#Study> ,
+                                                                <http://www.w3.org/ns/prov#Activity> ;
+                                                       <http://example.org/uxr-findings#collectsData> <http://example.org/uxr-findings#QualitativeData> ;
+                                                       <http://example.org/uxr-findings#usesMethod> <http://example.org/uxr-findings#ServiceBlueprinting> ;
+                                                       <http://purl.org/dc/terms/hasPart> <http://example.org/uxr-findings#Session5> ;
+                                                       <http://www.w3.org/ns/prov#endedAtTime> "2022-05-20T00:00:00Z"^^xsd:dateTime ;
+                                                       <http://www.w3.org/ns/prov#startedAtTime> "2022-05-02T00:00:00Z"^^xsd:dateTime ;
+                                                       rdfs:comment "Study from the AB2D project. Dates are illustrative placeholders."@en ;
+                                                       rdfs:label "AB2D service blueprint"@en .
+
+
+###  http://example.org/uxr-findings#ApiDocumentation
+<http://example.org/uxr-findings#ApiDocumentation> rdf:type owl:NamedIndividual ,
+                                                            <http://example.org/uxr-findings#Area> ;
+                                                   <https://schema.org/subjectOf> <http://example.org/uxr-findings#DevelopersStruggledWithDocumentation> ;
+                                                   rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                                   rdfs:label "API documentation"@en .
+
+
+###  http://example.org/uxr-findings#BarriersToApiAdoption
+<http://example.org/uxr-findings#BarriersToApiAdoption> rdf:type owl:NamedIndividual ,
+                                                                 <http://example.org/uxr-findings#Theme> ;
+                                                        rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                                        rdfs:label "Barriers to API adoption"@en .
+
+
+###  http://example.org/uxr-findings#CodeSamples
+<http://example.org/uxr-findings#CodeSamples> rdf:type owl:NamedIndividual ,
+                                                       <http://example.org/uxr-findings#Area> ;
+                                              <https://schema.org/subjectOf> <http://example.org/uxr-findings#DevelopersStruggledWithCode> ;
+                                              rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                              rdfs:label "Code samples"@en .
+
+
+###  http://example.org/uxr-findings#ConductAdditionalQualitativeResearch
+<http://example.org/uxr-findings#ConductAdditionalQualitativeResearch> rdf:type owl:NamedIndividual ,
+                                                                                <http://example.org/uxr-findings#Decision> ,
+                                                                                <http://www.w3.org/ns/prov#Entity> ;
+                                                                       <http://www.w3.org/ns/prov#wasInfluencedBy> <http://example.org/uxr-findings#DeveloperRequestsStackingUp> ;
+                                                                       rdfs:label "Conduct additional qualitative research to learn more"@en .
+
+
+###  http://example.org/uxr-findings#Continuous
+<http://example.org/uxr-findings#Continuous> rdf:type owl:NamedIndividual ,
+                                                      <http://example.org/uxr-findings#Phase> ;
+                                             <http://purl.org/dc/terms/source> "User Interviews, UX Research Field Guide: User Research Types (paraphrased)" ;
+                                             rdfs:label "Continuous"@en ;
+                                             <http://www.w3.org/2004/02/skos/core#definition> "Ongoing research after launch, using methods such as feedback surveys, product analytics, and customer support channels."@en .
+
+
+###  http://example.org/uxr-findings#CreateDataDictionary
+<http://example.org/uxr-findings#CreateDataDictionary> rdf:type owl:NamedIndividual ,
+                                                                <http://example.org/uxr-findings#Decision> ,
+                                                                <http://www.w3.org/ns/prov#Entity> ;
+                                                       <http://www.w3.org/ns/prov#wasInfluencedBy> <http://example.org/uxr-findings#DevelopersStruggledWithDocumentation> ;
+                                                       rdfs:label "Create a data dictionary"@en .
+
+
+###  http://example.org/uxr-findings#CreateDataSourceDocument
+<http://example.org/uxr-findings#CreateDataSourceDocument> rdf:type owl:NamedIndividual ,
+                                                                    <http://example.org/uxr-findings#Decision> ,
+                                                                    <http://www.w3.org/ns/prov#Entity> ;
+                                                           <http://www.w3.org/ns/prov#wasInfluencedBy> <http://example.org/uxr-findings#DevelopersStruggledWithDocumentation> ;
+                                                           rdfs:label "Create a document explaining where the data came from and how it was transformed"@en .
+
+
+###  http://example.org/uxr-findings#DeveloperOnboarding
+<http://example.org/uxr-findings#DeveloperOnboarding> rdf:type owl:NamedIndividual ,
+                                                               <http://example.org/uxr-findings#Area> ;
+                                                      <https://schema.org/subjectOf> <http://example.org/uxr-findings#DeveloperRequestsStackingUp> ;
+                                                      rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                                      rdfs:label "Developer onboarding"@en .
+
+
+###  http://example.org/uxr-findings#DeveloperRequestsStackingUp
+<http://example.org/uxr-findings#DeveloperRequestsStackingUp> rdf:type owl:NamedIndividual ,
+                                                                       <http://example.org/uxr-findings#Finding> ,
+                                                                       <http://www.w3.org/ns/prov#Entity> ;
+                                                              <http://example.org/uxr-findings#isConfirmedBy> <http://example.org/uxr-findings#Observation6> ;
+                                                              <http://purl.org/dc/terms/spatial> <http://example.org/uxr-findings#UnitedStates> ;
+                                                              <http://www.w3.org/ns/dcat#theme> <http://example.org/uxr-findings#BarriersToApiAdoption> ;
+                                                              <http://www.w3.org/ns/prov#influenced> <http://example.org/uxr-findings#ConductAdditionalQualitativeResearch> ;
+                                                              <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.org/uxr-findings#Observation6> ;
+                                                              <https://schema.org/about> <http://example.org/uxr-findings#DeveloperOnboarding> ;
+                                                              <http://example.org/uxr-findings#hasSeverity> "high" ;
+                                                              <http://www.w3.org/ns/prov#value> "Phase 3 developer requests are stacking up, so developer onboarding is taking too long." ;
+                                                              rdfs:comment "Finding from the AB2D project. Area, theme, market, and severity are illustrative placeholders."@en ;
+                                                              rdfs:label "Phase 3 developer requests are stacking up"@en .
+
+
+###  http://example.org/uxr-findings#DeveloperUsabilityStudy
+<http://example.org/uxr-findings#DeveloperUsabilityStudy> rdf:type owl:NamedIndividual ,
+                                                                   <http://example.org/uxr-findings#MixedStudy> ,
+                                                                   <http://example.org/uxr-findings#Study> ,
+                                                                   <http://www.w3.org/ns/prov#Activity> ;
+                                                          <http://example.org/uxr-findings#collectsData> <http://example.org/uxr-findings#QualitativeData> ,
+                                                                                                         <http://example.org/uxr-findings#QuantitativeData> ;
+                                                          <http://example.org/uxr-findings#usesMethod> <http://example.org/uxr-findings#UsabilityTesting> ;
+                                                          <http://purl.org/dc/terms/hasPart> <http://example.org/uxr-findings#Session3> ,
+                                                                                             <http://example.org/uxr-findings#Session4> ;
+                                                          <http://www.w3.org/ns/prov#endedAtTime> "2022-03-25T00:00:00Z"^^xsd:dateTime ;
+                                                          <http://www.w3.org/ns/prov#startedAtTime> "2022-03-07T00:00:00Z"^^xsd:dateTime ;
+                                                          rdfs:comment "Study from the AB2D project. Dates and its quantitative data (for example, task times) are illustrative placeholders. Not asserted as any study type; the reasoner classifies it as mixed."@en ;
+                                                          rdfs:label "Developer usability study"@en .
+
+
+###  http://example.org/uxr-findings#DevelopersStruggledWithCode
+<http://example.org/uxr-findings#DevelopersStruggledWithCode> rdf:type owl:NamedIndividual ,
+                                                                       <http://example.org/uxr-findings#Finding> ,
+                                                                       <http://www.w3.org/ns/prov#Entity> ;
+                                                              <http://example.org/uxr-findings#isConfirmedBy> <http://example.org/uxr-findings#Observation5> ;
+                                                              <http://purl.org/dc/terms/spatial> <http://example.org/uxr-findings#UnitedStates> ;
+                                                              <http://www.w3.org/ns/dcat#theme> <http://example.org/uxr-findings#BarriersToApiAdoption> ;
+                                                              <http://www.w3.org/ns/prov#influenced> <http://example.org/uxr-findings#ImproveEmails> ,
+                                                                                                     <http://example.org/uxr-findings#SeparateInstructionsFromCode> ;
+                                                              <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.org/uxr-findings#Observation5> ;
+                                                              <https://schema.org/about> <http://example.org/uxr-findings#CodeSamples> ;
+                                                              <http://example.org/uxr-findings#hasSeverity> "high" ;
+                                                              <http://www.w3.org/ns/prov#value> "Developers had difficulty with the code samples, so their copied code broke and they ran into issues." ;
+                                                              rdfs:comment "Finding from the AB2D project. Area, theme, market, and severity are illustrative placeholders."@en ;
+                                                              rdfs:label "Developers had difficulty with the code"@en .
+
+
+###  http://example.org/uxr-findings#DevelopersStruggledWithDocumentation
+<http://example.org/uxr-findings#DevelopersStruggledWithDocumentation> rdf:type owl:NamedIndividual ,
+                                                                                <http://example.org/uxr-findings#Finding> ,
+                                                                                <http://www.w3.org/ns/prov#Entity> ;
+                                                                       <http://example.org/uxr-findings#isConfirmedBy> <http://example.org/uxr-findings#Observation3> ;
+                                                                       <http://example.org/uxr-findings#isDisconfirmedBy> <http://example.org/uxr-findings#Observation4> ;
+                                                                       <http://purl.org/dc/terms/spatial> <http://example.org/uxr-findings#UnitedStates> ;
+                                                                       <http://www.w3.org/ns/dcat#theme> <http://example.org/uxr-findings#BarriersToApiAdoption> ;
+                                                                       <http://www.w3.org/ns/prov#influenced> <http://example.org/uxr-findings#CreateDataDictionary> ,
+                                                                                                              <http://example.org/uxr-findings#CreateDataSourceDocument> ;
+                                                                       <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.org/uxr-findings#Observation3> ;
+                                                                       <https://schema.org/about> <http://example.org/uxr-findings#ApiDocumentation> ;
+                                                                       <http://example.org/uxr-findings#hasSeverity> "medium" ;
+                                                                       <http://www.w3.org/ns/prov#value> "Developers had difficulty with the documentation, so they weren't using the API and ran into issues." ;
+                                                                       rdfs:comment "Finding from the AB2D project. Area, theme, market, and severity are illustrative placeholders."@en ;
+                                                                       rdfs:label "Developers had difficulty with the documentation"@en .
+
+
+###  http://example.org/uxr-findings#Evaluative
+<http://example.org/uxr-findings#Evaluative> rdf:type owl:NamedIndividual ,
+                                                      <http://example.org/uxr-findings#Phase> ;
+                                             <http://example.org/uxr-findings#hasSuitedMethod> <http://example.org/uxr-findings#UsabilityTesting> ;
+                                             <http://purl.org/dc/terms/source> "User Interviews, UX Research Field Guide: User Research Types" ;
+                                             rdfs:label "Evaluative"@en ;
+                                             <http://www.w3.org/2004/02/skos/core#definition> "Evaluative research is used to evaluate people's responses to a product or solution."@en .
+
+
+###  http://example.org/uxr-findings#Evidence1
+<http://example.org/uxr-findings#Evidence1> rdf:type owl:NamedIndividual ,
+                                                     <http://example.org/uxr-findings#Evidence> ,
+                                                     <http://www.w3.org/ns/prov#Entity> ;
+                                            <http://example.org/uxr-findings#documents> <http://example.org/uxr-findings#Observation1> ;
+                                            rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                            rdfs:label "Interview transcript excerpt (Session 1)"@en .
+
+
+###  http://example.org/uxr-findings#Evidence2
+<http://example.org/uxr-findings#Evidence2> rdf:type owl:NamedIndividual ,
+                                                     <http://example.org/uxr-findings#Evidence> ,
+                                                     <http://www.w3.org/ns/prov#Entity> ;
+                                            <http://example.org/uxr-findings#documents> <http://example.org/uxr-findings#Observation2> ;
+                                            rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                            rdfs:label "Interview transcript excerpt (Session 2)"@en .
+
+
+###  http://example.org/uxr-findings#Evidence3
+<http://example.org/uxr-findings#Evidence3> rdf:type owl:NamedIndividual ,
+                                                     <http://example.org/uxr-findings#Evidence> ,
+                                                     <http://www.w3.org/ns/prov#Entity> ;
+                                            <http://example.org/uxr-findings#documents> <http://example.org/uxr-findings#Observation3> ;
+                                            rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                            rdfs:label "Screen recording clip (Session 3, documentation)"@en .
+
+
+###  http://example.org/uxr-findings#Evidence4
+<http://example.org/uxr-findings#Evidence4> rdf:type owl:NamedIndividual ,
+                                                     <http://example.org/uxr-findings#Evidence> ,
+                                                     <http://www.w3.org/ns/prov#Entity> ;
+                                            <http://example.org/uxr-findings#documents> <http://example.org/uxr-findings#Observation4> ;
+                                            rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                            rdfs:label "Screen recording clip (Session 4)"@en .
+
+
+###  http://example.org/uxr-findings#Evidence5
+<http://example.org/uxr-findings#Evidence5> rdf:type owl:NamedIndividual ,
+                                                     <http://example.org/uxr-findings#Evidence> ,
+                                                     <http://www.w3.org/ns/prov#Entity> ;
+                                            <http://example.org/uxr-findings#documents> <http://example.org/uxr-findings#Observation5> ;
+                                            rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                            rdfs:label "Screen recording clip (Session 3, code)"@en .
+
+
+###  http://example.org/uxr-findings#Evidence6
+<http://example.org/uxr-findings#Evidence6> rdf:type owl:NamedIndividual ,
+                                                     <http://example.org/uxr-findings#Evidence> ,
+                                                     <http://www.w3.org/ns/prov#Entity> ;
+                                            <http://example.org/uxr-findings#documents> <http://example.org/uxr-findings#Observation6> ;
+                                            rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                            rdfs:label "Service blueprint (workshop output)"@en .
+
+
+###  http://example.org/uxr-findings#Generative
+<http://example.org/uxr-findings#Generative> rdf:type owl:NamedIndividual ,
+                                                      <http://example.org/uxr-findings#Phase> ;
+                                             <http://example.org/uxr-findings#hasSuitedMethod> <http://example.org/uxr-findings#Interviews> ,
+                                                                                               <http://example.org/uxr-findings#ServiceBlueprinting> ;
+                                             <http://purl.org/dc/terms/source> "User Interviews, UX Research Field Guide: User Research Types" ;
+                                             rdfs:label "Generative"@en ;
+                                             <http://www.w3.org/2004/02/skos/core#altLabel> "discovery"@en ,
+                                                                                            "exploratory"@en ,
+                                                                                            "foundational"@en ;
+                                             <http://www.w3.org/2004/02/skos/core#definition> "Generative methods help you identify opportunities and ideas."@en .
+
+
+###  http://example.org/uxr-findings#ImproveEmails
+<http://example.org/uxr-findings#ImproveEmails> rdf:type owl:NamedIndividual ,
+                                                         <http://example.org/uxr-findings#Decision> ,
+                                                         <http://www.w3.org/ns/prov#Entity> ;
+                                                <http://www.w3.org/ns/prov#wasInfluencedBy> <http://example.org/uxr-findings#DevelopersStruggledWithCode> ;
+                                                rdfs:label "Improve the emails sent out"@en .
+
+
+###  http://example.org/uxr-findings#Interviews
+<http://example.org/uxr-findings#Interviews> rdf:type owl:NamedIndividual ,
+                                                      <http://example.org/uxr-findings#Method> ;
+                                             <http://example.org/uxr-findings#isMethodOf> <http://example.org/uxr-findings#PdpSponsorInterviews> ;
+                                             <http://example.org/uxr-findings#isSuitedTo> <http://example.org/uxr-findings#Generative> ;
+                                             rdfs:label "Interviews"@en .
+
+
+###  http://example.org/uxr-findings#Observation1
+<http://example.org/uxr-findings#Observation1> rdf:type owl:NamedIndividual ,
+                                                        <http://example.org/uxr-findings#Observation> ,
+                                                        <http://www.w3.org/ns/prov#Entity> ;
+                                               <http://example.org/uxr-findings#confirms> <http://example.org/uxr-findings#SponsorsDidNotUnderstandApiValue> ;
+                                               <http://example.org/uxr-findings#isDocumentedBy> <http://example.org/uxr-findings#Evidence1> ;
+                                               <http://www.w3.org/ns/prov#wasGeneratedBy> <http://example.org/uxr-findings#Session1> ;
+                                               <http://www.w3.org/ns/prov#value> "Sponsor couldn't explain how the claims data would help their medication therapy management program." ;
+                                               rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                               rdfs:label "Observation 1"@en .
+
+
+###  http://example.org/uxr-findings#Observation2
+<http://example.org/uxr-findings#Observation2> rdf:type owl:NamedIndividual ,
+                                                        <http://example.org/uxr-findings#Observation> ,
+                                                        <http://www.w3.org/ns/prov#Entity> ;
+                                               <http://example.org/uxr-findings#confirms> <http://example.org/uxr-findings#SponsorsDidNotUnderstandApiValue> ;
+                                               <http://example.org/uxr-findings#isDocumentedBy> <http://example.org/uxr-findings#Evidence2> ;
+                                               <http://www.w3.org/ns/prov#wasGeneratedBy> <http://example.org/uxr-findings#Session2> ;
+                                               <http://www.w3.org/ns/prov#value> "Sponsor said there was no internal case for adopting the API." ;
+                                               rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                               rdfs:label "Observation 2"@en .
+
+
+###  http://example.org/uxr-findings#Observation3
+<http://example.org/uxr-findings#Observation3> rdf:type owl:NamedIndividual ,
+                                                        <http://example.org/uxr-findings#Observation> ,
+                                                        <http://www.w3.org/ns/prov#Entity> ;
+                                               <http://example.org/uxr-findings#confirms> <http://example.org/uxr-findings#DevelopersStruggledWithDocumentation> ;
+                                               <http://example.org/uxr-findings#isDocumentedBy> <http://example.org/uxr-findings#Evidence3> ;
+                                               <http://www.w3.org/ns/prov#wasGeneratedBy> <http://example.org/uxr-findings#Session3> ;
+                                               <http://www.w3.org/ns/prov#value> "Developer couldn't find the authentication steps in the documentation." ;
+                                               rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                               rdfs:label "Observation 3"@en .
+
+
+###  http://example.org/uxr-findings#Observation4
+<http://example.org/uxr-findings#Observation4> rdf:type owl:NamedIndividual ,
+                                                        <http://example.org/uxr-findings#Observation> ,
+                                                        <http://www.w3.org/ns/prov#Entity> ;
+                                               <http://example.org/uxr-findings#disconfirms> <http://example.org/uxr-findings#DevelopersStruggledWithDocumentation> ;
+                                               <http://example.org/uxr-findings#isDocumentedBy> <http://example.org/uxr-findings#Evidence4> ;
+                                               <http://www.w3.org/ns/prov#wasGeneratedBy> <http://example.org/uxr-findings#Session4> ;
+                                               <http://www.w3.org/ns/prov#value> "Developer found the documentation easy to follow and finished setup without help." ;
+                                               rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                               rdfs:label "Observation 4"@en .
+
+
+###  http://example.org/uxr-findings#Observation5
+<http://example.org/uxr-findings#Observation5> rdf:type owl:NamedIndividual ,
+                                                        <http://example.org/uxr-findings#Observation> ,
+                                                        <http://www.w3.org/ns/prov#Entity> ;
+                                               <http://example.org/uxr-findings#confirms> <http://example.org/uxr-findings#DevelopersStruggledWithCode> ;
+                                               <http://example.org/uxr-findings#isDocumentedBy> <http://example.org/uxr-findings#Evidence5> ;
+                                               <http://www.w3.org/ns/prov#wasGeneratedBy> <http://example.org/uxr-findings#Session3> ;
+                                               <http://www.w3.org/ns/prov#value> "Developer copied the instructions and the code together from the documentation, and the code failed to run." ;
+                                               rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                               rdfs:label "Observation 5"@en .
+
+
+###  http://example.org/uxr-findings#Observation6
+<http://example.org/uxr-findings#Observation6> rdf:type owl:NamedIndividual ,
+                                                        <http://example.org/uxr-findings#Observation> ,
+                                                        <http://www.w3.org/ns/prov#Entity> ;
+                                               <http://example.org/uxr-findings#confirms> <http://example.org/uxr-findings#DeveloperRequestsStackingUp> ;
+                                               <http://example.org/uxr-findings#isDocumentedBy> <http://example.org/uxr-findings#Evidence6> ;
+                                               <http://www.w3.org/ns/prov#wasGeneratedBy> <http://example.org/uxr-findings#Session5> ;
+                                               <http://www.w3.org/ns/prov#value> "Client is getting frustrated because onboarding of developers is taking too long." ;
+                                               rdfs:comment "Observation from the AB2D project."@en ;
+                                               rdfs:label "Observation 6"@en .
+
+
+###  http://example.org/uxr-findings#P01
+<http://example.org/uxr-findings#P01> rdf:type owl:NamedIndividual ,
+                                               <http://example.org/uxr-findings#Participant> ;
+                                      <http://example.org/uxr-findings#takesPartIn> <http://example.org/uxr-findings#Session1> ;
+                                      rdfs:comment "PDP sponsor staff member. Anonymized placeholder ID."@en ;
+                                      rdfs:label "P01"@en .
+
+
+###  http://example.org/uxr-findings#P02
+<http://example.org/uxr-findings#P02> rdf:type owl:NamedIndividual ,
+                                               <http://example.org/uxr-findings#Participant> ;
+                                      <http://example.org/uxr-findings#takesPartIn> <http://example.org/uxr-findings#Session2> ;
+                                      rdfs:comment "PDP sponsor staff member. Anonymized placeholder ID."@en ;
+                                      rdfs:label "P02"@en .
+
+
+###  http://example.org/uxr-findings#P03
+<http://example.org/uxr-findings#P03> rdf:type owl:NamedIndividual ,
+                                               <http://example.org/uxr-findings#Participant> ;
+                                      <http://example.org/uxr-findings#takesPartIn> <http://example.org/uxr-findings#Session3> ;
+                                      rdfs:comment "Developer. Anonymized placeholder ID."@en ;
+                                      rdfs:label "P03"@en .
+
+
+###  http://example.org/uxr-findings#P04
+<http://example.org/uxr-findings#P04> rdf:type owl:NamedIndividual ,
+                                               <http://example.org/uxr-findings#Participant> ;
+                                      <http://example.org/uxr-findings#takesPartIn> <http://example.org/uxr-findings#Session4> ;
+                                      rdfs:comment "Developer. Anonymized placeholder ID."@en ;
+                                      rdfs:label "P04"@en .
+
+
+###  http://example.org/uxr-findings#P05
+<http://example.org/uxr-findings#P05> rdf:type owl:NamedIndividual ,
+                                               <http://example.org/uxr-findings#Participant> ;
+                                      <http://example.org/uxr-findings#takesPartIn> <http://example.org/uxr-findings#Session5> ;
+                                      rdfs:comment "AB2D team member. Anonymized placeholder ID."@en ;
+                                      rdfs:label "P05"@en .
+
+
+###  http://example.org/uxr-findings#PdpSponsorInterviews
+<http://example.org/uxr-findings#PdpSponsorInterviews> rdf:type owl:NamedIndividual ,
+                                                                <http://example.org/uxr-findings#QualitativeStudy> ,
+                                                                <http://example.org/uxr-findings#Study> ,
+                                                                <http://www.w3.org/ns/prov#Activity> ;
+                                                       <http://example.org/uxr-findings#collectsData> <http://example.org/uxr-findings#QualitativeData> ;
+                                                       <http://example.org/uxr-findings#usesMethod> <http://example.org/uxr-findings#Interviews> ;
+                                                       <http://purl.org/dc/terms/hasPart> <http://example.org/uxr-findings#Session1> ,
+                                                                                          <http://example.org/uxr-findings#Session2> ;
+                                                       <http://www.w3.org/ns/prov#endedAtTime> "2022-02-25T00:00:00Z"^^xsd:dateTime ;
+                                                       <http://www.w3.org/ns/prov#startedAtTime> "2022-01-10T00:00:00Z"^^xsd:dateTime ;
+                                                       rdfs:comment "Study from the AB2D project. Dates are illustrative placeholders."@en ;
+                                                       rdfs:label "Prescription Drug Plan (PDP) sponsor interviews"@en .
+
+
+###  http://example.org/uxr-findings#QualitativeData
+<http://example.org/uxr-findings#QualitativeData> rdf:type owl:NamedIndividual ,
+                                                           <http://example.org/uxr-findings#DataKind> ;
+                                                  <http://example.org/uxr-findings#isCollectedBy> <http://example.org/uxr-findings#Ab2dServiceBlueprint> ,
+                                                                                                  <http://example.org/uxr-findings#DeveloperUsabilityStudy> ,
+                                                                                                  <http://example.org/uxr-findings#PdpSponsorInterviews> ;
+                                                  <http://purl.org/dc/terms/source> "Ontology author" ;
+                                                  rdfs:label "Qualitative data"@en ;
+                                                  <http://www.w3.org/2004/02/skos/core#definition> "Non-numeric data, such as what people say and do."@en .
+
+
+###  http://example.org/uxr-findings#QuantitativeData
+<http://example.org/uxr-findings#QuantitativeData> rdf:type owl:NamedIndividual ,
+                                                            <http://example.org/uxr-findings#DataKind> ;
+                                                   <http://example.org/uxr-findings#isCollectedBy> <http://example.org/uxr-findings#DeveloperUsabilityStudy> ;
+                                                   <http://purl.org/dc/terms/source> "Ontology author" ;
+                                                   rdfs:label "Quantitative data"@en ;
+                                                   <http://www.w3.org/2004/02/skos/core#definition> "Numeric data, such as task times, success rates, or ratings."@en .
+
+
+###  http://example.org/uxr-findings#SeparateInstructionsFromCode
+<http://example.org/uxr-findings#SeparateInstructionsFromCode> rdf:type owl:NamedIndividual ,
+                                                                        <http://example.org/uxr-findings#Decision> ,
+                                                                        <http://www.w3.org/ns/prov#Entity> ;
+                                                               <http://www.w3.org/ns/prov#wasInfluencedBy> <http://example.org/uxr-findings#DevelopersStruggledWithCode> ;
+                                                               rdfs:comment "Developers were copying the instructions and the code together, which broke the code."@en ;
+                                                               rdfs:label "Separate the instructions from the code samples"@en .
+
+
+###  http://example.org/uxr-findings#ServiceBlueprinting
+<http://example.org/uxr-findings#ServiceBlueprinting> rdf:type owl:NamedIndividual ,
+                                                               <http://example.org/uxr-findings#Method> ;
+                                                      <http://example.org/uxr-findings#isMethodOf> <http://example.org/uxr-findings#Ab2dServiceBlueprint> ;
+                                                      <http://example.org/uxr-findings#isSuitedTo> <http://example.org/uxr-findings#Generative> ;
+                                                      rdfs:comment "Phase is an illustrative placeholder."@en ;
+                                                      rdfs:label "Service blueprinting"@en .
+
+
+###  http://example.org/uxr-findings#Session1
+<http://example.org/uxr-findings#Session1> rdf:type owl:NamedIndividual ,
+                                                    <http://example.org/uxr-findings#Session> ,
+                                                    <http://www.w3.org/ns/prov#Activity> ;
+                                           <http://example.org/uxr-findings#hasParticipant> <http://example.org/uxr-findings#P01> ;
+                                           <http://purl.org/dc/terms/isPartOf> <http://example.org/uxr-findings#PdpSponsorInterviews> ;
+                                           <http://www.w3.org/ns/prov#generated> <http://example.org/uxr-findings#Observation1> ;
+                                           <http://www.w3.org/ns/prov#startedAtTime> "2022-01-12T14:00:00Z"^^xsd:dateTime ;
+                                           rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                           rdfs:label "Session 1"@en .
+
+
+###  http://example.org/uxr-findings#Session2
+<http://example.org/uxr-findings#Session2> rdf:type owl:NamedIndividual ,
+                                                    <http://example.org/uxr-findings#Session> ,
+                                                    <http://www.w3.org/ns/prov#Activity> ;
+                                           <http://example.org/uxr-findings#hasParticipant> <http://example.org/uxr-findings#P02> ;
+                                           <http://purl.org/dc/terms/isPartOf> <http://example.org/uxr-findings#PdpSponsorInterviews> ;
+                                           <http://www.w3.org/ns/prov#generated> <http://example.org/uxr-findings#Observation2> ;
+                                           <http://www.w3.org/ns/prov#startedAtTime> "2022-02-03T15:00:00Z"^^xsd:dateTime ;
+                                           rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                           rdfs:label "Session 2"@en .
+
+
+###  http://example.org/uxr-findings#Session3
+<http://example.org/uxr-findings#Session3> rdf:type owl:NamedIndividual ,
+                                                    <http://example.org/uxr-findings#Session> ,
+                                                    <http://www.w3.org/ns/prov#Activity> ;
+                                           <http://example.org/uxr-findings#hasParticipant> <http://example.org/uxr-findings#P03> ;
+                                           <http://purl.org/dc/terms/isPartOf> <http://example.org/uxr-findings#DeveloperUsabilityStudy> ;
+                                           <http://www.w3.org/ns/prov#generated> <http://example.org/uxr-findings#Observation3> ,
+                                                                                 <http://example.org/uxr-findings#Observation5> ;
+                                           <http://www.w3.org/ns/prov#startedAtTime> "2022-03-09T16:00:00Z"^^xsd:dateTime ;
+                                           rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                           rdfs:label "Session 3"@en .
+
+
+###  http://example.org/uxr-findings#Session4
+<http://example.org/uxr-findings#Session4> rdf:type owl:NamedIndividual ,
+                                                    <http://example.org/uxr-findings#Session> ,
+                                                    <http://www.w3.org/ns/prov#Activity> ;
+                                           <http://example.org/uxr-findings#hasParticipant> <http://example.org/uxr-findings#P04> ;
+                                           <http://purl.org/dc/terms/isPartOf> <http://example.org/uxr-findings#DeveloperUsabilityStudy> ;
+                                           <http://www.w3.org/ns/prov#generated> <http://example.org/uxr-findings#Observation4> ;
+                                           <http://www.w3.org/ns/prov#startedAtTime> "2022-03-16T16:00:00Z"^^xsd:dateTime ;
+                                           rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                           rdfs:label "Session 4"@en .
+
+
+###  http://example.org/uxr-findings#Session5
+<http://example.org/uxr-findings#Session5> rdf:type owl:NamedIndividual ,
+                                                    <http://example.org/uxr-findings#Session> ,
+                                                    <http://www.w3.org/ns/prov#Activity> ;
+                                           <http://example.org/uxr-findings#hasParticipant> <http://example.org/uxr-findings#P05> ;
+                                           <http://purl.org/dc/terms/isPartOf> <http://example.org/uxr-findings#Ab2dServiceBlueprint> ;
+                                           <http://www.w3.org/ns/prov#generated> <http://example.org/uxr-findings#Observation6> ;
+                                           <http://www.w3.org/ns/prov#startedAtTime> "2022-05-04T14:00:00Z"^^xsd:dateTime ;
+                                           rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                           rdfs:label "Session 5 (blueprinting workshop)"@en .
+
+
+###  http://example.org/uxr-findings#SponsorsDidNotUnderstandApiValue
+<http://example.org/uxr-findings#SponsorsDidNotUnderstandApiValue> rdf:type owl:NamedIndividual ,
+                                                                            <http://example.org/uxr-findings#Finding> ,
+                                                                            <http://www.w3.org/ns/prov#Entity> ;
+                                                                   <http://example.org/uxr-findings#isConfirmedBy> <http://example.org/uxr-findings#Observation1> ,
+                                                                                                                   <http://example.org/uxr-findings#Observation2> ;
+                                                                   <http://purl.org/dc/terms/spatial> <http://example.org/uxr-findings#UnitedStates> ;
+                                                                   <http://www.w3.org/ns/dcat#theme> <http://example.org/uxr-findings#BarriersToApiAdoption> ;
+                                                                   <http://www.w3.org/ns/prov#influenced> <http://example.org/uxr-findings#UpdateWebsite> ;
+                                                                   <http://www.w3.org/ns/prov#wasDerivedFrom> <http://example.org/uxr-findings#Observation1> ,
+                                                                                                              <http://example.org/uxr-findings#Observation2> ;
+                                                                   <https://schema.org/about> <http://example.org/uxr-findings#Ab2dApi> ;
+                                                                   <http://example.org/uxr-findings#hasSeverity> "high" ;
+                                                                   <http://www.w3.org/ns/prov#value> "PDP sponsors didn't understand the value of the API, so they weren't adopting it." ;
+                                                                   rdfs:comment "Finding from the AB2D project. Area, theme, market, and severity are illustrative placeholders."@en ;
+                                                                   rdfs:label "Sponsors didn't understand the value of the API"@en .
+
+
+###  http://example.org/uxr-findings#UnitedStates
+<http://example.org/uxr-findings#UnitedStates> rdf:type owl:NamedIndividual ,
+                                                        <http://example.org/uxr-findings#Market> ,
+                                                        <http://purl.org/dc/terms/Location> ;
+                                               rdfs:comment "Illustrative placeholder, not project data."@en ;
+                                               rdfs:label "United States"@en .
+
+
+###  http://example.org/uxr-findings#UpdateWebsite
+<http://example.org/uxr-findings#UpdateWebsite> rdf:type owl:NamedIndividual ,
+                                                         <http://example.org/uxr-findings#Decision> ,
+                                                         <http://www.w3.org/ns/prov#Entity> ;
+                                                <http://www.w3.org/ns/prov#wasInfluencedBy> <http://example.org/uxr-findings#SponsorsDidNotUnderstandApiValue> ;
+                                                rdfs:label "Update the website"@en .
+
+
+###  http://example.org/uxr-findings#UsabilityTesting
+<http://example.org/uxr-findings#UsabilityTesting> rdf:type owl:NamedIndividual ,
+                                                            <http://example.org/uxr-findings#Method> ;
+                                                   <http://example.org/uxr-findings#isMethodOf> <http://example.org/uxr-findings#DeveloperUsabilityStudy> ;
+                                                   <http://example.org/uxr-findings#isSuitedTo> <http://example.org/uxr-findings#Evaluative> ;
+                                                   rdfs:label "Usability testing"@en .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( <http://example.org/uxr-findings#Area>
+                <http://example.org/uxr-findings#DataKind>
+                <http://example.org/uxr-findings#Decision>
+                <http://example.org/uxr-findings#Evidence>
+                <http://example.org/uxr-findings#Finding>
+                <http://example.org/uxr-findings#Market>
+                <http://example.org/uxr-findings#Method>
+                <http://example.org/uxr-findings#Observation>
+                <http://example.org/uxr-findings#Participant>
+                <http://example.org/uxr-findings#Phase>
+                <http://example.org/uxr-findings#Session>
+                <http://example.org/uxr-findings#Study>
+                <http://example.org/uxr-findings#Theme>
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
